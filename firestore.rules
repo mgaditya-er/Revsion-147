@@ -1,0 +1,17 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Tasks collection — users can only access their own tasks
+    match /tasks/{taskId} {
+      // Allow read/write only if the authenticated user owns the task
+      allow read, write: if request.auth != null
+                         && request.auth.uid == resource.data.userId;
+
+      // Allow create if the userId in the document matches the authenticated user
+      allow create: if request.auth != null
+                    && request.auth.uid == request.resource.data.userId;
+    }
+  }
+}
