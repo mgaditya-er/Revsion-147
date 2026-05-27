@@ -56,7 +56,17 @@ class TaskNotifier extends AsyncNotifier<void> {
     );
 
     state = const AsyncLoading();
-    state = await AsyncValue.guard(() => repo.addTasks(tasks));
+    try {
+      await repo.addTasks(tasks);
+      // Only update state if not already disposed/cancelled
+      state = const AsyncData(null);
+      // Invalidate task providers to refresh UI
+      ref.invalidate(todaysTasksProvider);
+      ref.invalidate(allTasksProvider);
+    } catch (e, st) {
+      state = AsyncError(e, st);
+      rethrow; // Rethrow to let caller handle the error
+    }
   }
 
   /// Toggle a task between pending and completed
@@ -65,9 +75,16 @@ class TaskNotifier extends AsyncNotifier<void> {
     final newStatus = task.isCompleted ? TaskStatus.pending : TaskStatus.completed;
 
     state = const AsyncLoading();
-    state = await AsyncValue.guard(
-      () => repo.updateTaskStatus(task.id, newStatus),
-    );
+    try {
+      await repo.updateTaskStatus(task.id, newStatus);
+      state = const AsyncData(null);
+      // Invalidate task providers to refresh UI
+      ref.invalidate(todaysTasksProvider);
+      ref.invalidate(allTasksProvider);
+    } catch (e, st) {
+      state = AsyncError(e, st);
+      rethrow;
+    }
   }
 
   /// Delete all tasks in a revision group
@@ -77,9 +94,16 @@ class TaskNotifier extends AsyncNotifier<void> {
 
     final repo = ref.read(taskRepositoryProvider);
     state = const AsyncLoading();
-    state = await AsyncValue.guard(
-      () => repo.deleteTaskGroup(groupId, user.uid),
-    );
+    try {
+      await repo.deleteTaskGroup(groupId, user.uid);
+      state = const AsyncData(null);
+      // Invalidate task providers to refresh UI
+      ref.invalidate(todaysTasksProvider);
+      ref.invalidate(allTasksProvider);
+    } catch (e, st) {
+      state = AsyncError(e, st);
+      rethrow;
+    }
   }
 }
 

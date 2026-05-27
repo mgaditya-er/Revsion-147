@@ -15,6 +15,7 @@ class _AddTaskScreenState extends ConsumerState<AddTaskScreen> {
   final _formKey = GlobalKey<FormState>();
   final _titleCtrl = TextEditingController();
   final _notesCtrl = TextEditingController();
+  bool _isSubmitting = false;
 
   @override
   void dispose() {
@@ -25,6 +26,9 @@ class _AddTaskScreenState extends ConsumerState<AddTaskScreen> {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
+    if (_isSubmitting) return; // Prevent multiple submissions
+
+    setState(() => _isSubmitting = true);
 
     try {
       await ref
@@ -34,28 +38,37 @@ class _AddTaskScreenState extends ConsumerState<AddTaskScreen> {
             notes: _notesCtrl.text.trim(),
           );
 
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: const Text('Revision cycle created! Days 1, 4 & 7 scheduled.'),
-            backgroundColor: AppTheme.primary,
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
+      // Check if mounted before showing snackbar and navigating
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Revision cycle created! Days 1, 4 & 7 scheduled.'),
+          backgroundColor: AppTheme.primary,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
           ),
-        );
-       Navigator.pop(context);
+        ),
+      );
+
+      // Navigate back only if still mounted
+      if (mounted) {
+        Navigator.pop(context);
       }
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: $e'),
-            backgroundColor: AppTheme.danger,
-          ),
-        );
-      }
+      // Only show error if screen is still mounted
+      if (!mounted) return;
+      
+      setState(() => _isSubmitting = false);
+      
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Error: ${e.toString()}'),
+          backgroundColor: AppTheme.danger,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
     }
   }
 
@@ -63,14 +76,14 @@ class _AddTaskScreenState extends ConsumerState<AddTaskScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final taskState = ref.watch(taskNotifierProvider);
-    final isLoading = taskState.isLoading;
+    final isLoading = taskState.isLoading || _isSubmitting;
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('New Topic'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
-          onPressed: () => Navigator.pop(context),
+          onPressed: isLoading ? null : () => Navigator.pop(context),
         ),
       ),
       body: Form(

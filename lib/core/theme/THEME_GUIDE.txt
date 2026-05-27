@@ -1,0 +1,377 @@
+"""
+═══════════════════════════════════════════════════════════════════════════
+CENTRALIZED THEME CONFIGURATION GUIDE
+═══════════════════════════════════════════════════════════════════════════
+
+This guide explains how to customize the entire app's look and feel from a 
+single file: lib/core/theme/theme_config.dart
+
+═══════════════════════════════════════════════════════════════════════════
+📋 FILE STRUCTURE
+═══════════════════════════════════════════════════════════════════════════
+
+lib/core/theme/
+├── theme_config.dart       ← 🎯 SINGLE SOURCE OF TRUTH (modify this!)
+├── app_theme.dart          ← Uses theme_config.dart (do not modify)
+└── README.md               ← This file
+
+═══════════════════════════════════════════════════════════════════════════
+🎨 HOW TO CHANGE COLORS
+═══════════════════════════════════════════════════════════════════════════
+
+Open: lib/core/theme/theme_config.dart
+
+Section: COLOR PALETTE
+
+Example - Change Primary Color (Button, Focus, Active Items):
+────────────────────────────────────────────────────────────────
+BEFORE:
+  static const Color primaryColor = Color(0xFF6C63FF); // Soft violet
+
+AFTER (Change to bright blue):
+  static const Color primaryColor = Color(0xFF0066FF); // Bright blue
+
+RESULT: All buttons, focus states, and active items instantly turn blue!
+
+
+Example - Change Stage Colors (Day 1, 4, 7 Indicators):
+────────────────────────────────────────────────────────────────
+BEFORE:
+  static const Color day1StageColor = Color(0xFF6C63FF); // Violet
+  static const Color day4StageColor = Color(0xFFFFBF69); // Amber
+  static const Color day7StageColor = Color(0xFF4ECDC4); // Teal
+
+AFTER (Change to green/yellow/red):
+  static const Color day1StageColor = Color(0xFF22C55E); // Green
+  static const Color day4StageColor = Color(0xFFEAB308); // Yellow
+  static const Color day7StageColor = Color(0xFFEF4444); // Red
+
+RESULT: Revision task cards show new colors immediately!
+
+
+Example - Change Text Colors:
+────────────────────────────────────────────────────────────────
+BEFORE:
+  static const Color textPrimaryColor = Color(0xFFF0F0F5);   // Light
+  static const Color textSecondaryColor = Color(0xFF8888A0); // Gray
+
+AFTER (Change to pure white):
+  static const Color textPrimaryColor = Color(0xFFFFFFFF);   // Pure white
+  static const Color textSecondaryColor = Color(0xFFCCCCCC); // Light gray
+
+RESULT: All text becomes brighter/different!
+
+
+═══════════════════════════════════════════════════════════════════════════
+📝 HOW TO CHANGE FONTS & TEXT SIZES
+═══════════════════════════════════════════════════════════════════════════
+
+Open: lib/core/theme/theme_config.dart
+
+Section: TYPOGRAPHY
+
+
+Example - Change Display Font (Large Titles/Headers):
+────────────────────────────────────────────────────────────────
+BEFORE:
+  static const String displayFontFamily = 'DM Serif Display';
+  static const double displayLargeFontSize = 32.0;
+  static const FontWeight displayLargeFontWeight = FontWeight.w400;
+
+AFTER (Change to bold, larger font):
+  static const String displayFontFamily = 'DM Serif Display'; // Keep same
+  static const double displayLargeFontSize = 40.0;            // Larger
+  static const FontWeight displayLargeFontWeight = FontWeight.w700; // Bolder
+
+RESULT: App title and section headers become bigger and bolder!
+
+
+Example - Change Body Font Size (Main Text):
+────────────────────────────────────────────────────────────────
+BEFORE:
+  static const double bodyLargeFontSize = 15.0;
+  static const double bodyMediumFontSize = 13.0;
+  static const double bodySmallFontSize = 11.0;
+
+AFTER (Make text larger):
+  static const double bodyLargeFontSize = 16.0;
+  static const double bodyMediumFontSize = 14.0;
+  static const double bodySmallFontSize = 12.0;
+
+RESULT: All regular text becomes 1 pixel larger!
+
+
+Available Font Families:
+  - 'DM Serif Display'  (for headings - elegant serif)
+  - 'DM Sans'           (for body - clean sans-serif)
+  - 'DM Mono'           (for technical text - monospace)
+
+Available Font Weights:
+  - FontWeight.w300     (Light)
+  - FontWeight.w400     (Regular)
+  - FontWeight.w500     (Medium)
+  - FontWeight.w600     (Semi Bold)
+  - FontWeight.w700     (Bold)
+
+
+═══════════════════════════════════════════════════════════════════════════
+📏 HOW TO CHANGE SPACING & SIZES
+═══════════════════════════════════════════════════════════════════════════
+
+Open: lib/core/theme/theme_config.dart
+
+Section: SPACING & SIZING
+
+Example - Make Buttons Bigger:
+────────────────────────────────────────────────────────────────
+BEFORE:
+  static const double buttonPaddingHorizontal = 24.0;
+  static const double buttonPaddingVertical = 14.0;
+
+AFTER (Make padding bigger):
+  static const double buttonPaddingHorizontal = 32.0;
+  static const double buttonPaddingVertical = 18.0;
+
+RESULT: All buttons get wider and taller!
+
+
+Example - Change Border Radius (Roundness of Corners):
+────────────────────────────────────────────────────────────────
+BEFORE:
+  static const double borderRadiusMedium = 12.0;   // Cards
+  static const double borderRadiusSmall = 10.0;    // Input fields
+  static const double borderRadiusTiny = 4.0;      // Checkbox
+
+AFTER (Make everything more rounded):
+  static const double borderRadiusMedium = 16.0;
+  static const double borderRadiusSmall = 14.0;
+  static const double borderRadiusTiny = 6.0;
+
+RESULT: Cards, inputs, and buttons have rounder corners!
+
+
+Available Spacing Constants:
+  paddingLarge = 24.0       (section padding)
+  paddingMedium = 16.0      (standard padding)
+  paddingSmall = 8.0        (reduced padding)
+
+
+═══════════════════════════════════════════════════════════════════════════
+🎭 HOW TO CHANGE COMPONENT STYLING
+═══════════════════════════════════════════════════════════════════════════
+
+Open: lib/core/theme/theme_config.dart
+
+Section: COMPONENT STYLING
+
+Example - Change Button Shadow/Elevation:
+────────────────────────────────────────────────────────────────
+BEFORE:
+  static const double buttonElevation = 0.0;
+
+AFTER (Add shadow to buttons):
+  static const double buttonElevation = 4.0;
+
+RESULT: Buttons get a subtle shadow!
+
+
+Example - Change Card Shadow:
+────────────────────────────────────────────────────────────────
+BEFORE:
+  static const double cardElevation = 0.0;
+
+AFTER (Add shadow to cards):
+  static const double cardElevation = 2.0;
+
+RESULT: Task cards appear to float slightly!
+
+
+Available Component Properties:
+  borderWidth = 1.0              (card/input borders)
+  focusedBorderWidth = 1.5       (border when focused)
+  checkboxBorderWidth = 1.5      (checkbox border)
+  fabElevation = 4.0             (floating action button)
+  buttonElevation = 0.0          (button shadow)
+  cardElevation = 0.0            (card shadow)
+  appBarElevation = 0.0          (app bar shadow)
+
+
+═══════════════════════════════════════════════════════════════════════════
+🎯 QUICK THEME CHANGE EXAMPLES
+═══════════════════════════════════════════════════════════════════════════
+
+EXAMPLE 1: Change from Dark to Medium Dark
+────────────────────────────────────────────────────────────────
+1. Open theme_config.dart
+2. Find "COLOR PALETTE" section
+3. Change:
+   backgroundColor = Color(0xFF1A1A1F)    // Slightly lighter
+   surfaceColor = Color(0xFF242429)       // Lighter surface
+   textPrimaryColor = Color(0xFFFFFFFF)   // Pure white text
+
+
+EXAMPLE 2: Change from Violet to Green Theme
+────────────────────────────────────────────────────────────────
+1. Open theme_config.dart
+2. Find "PRIMARY & SECONDARY COLORS" section
+3. Change:
+   primaryColor = Color(0xFF22C55E)       // Green
+   secondaryColor = Color(0xFF06B6D4)     // Cyan
+
+4. Find "REVISION STAGE COLORS" section
+5. Change:
+   day1StageColor = Color(0xFF10B981)     // Green
+   day4StageColor = Color(0xFF84CC16)     // Lime
+   day7StageColor = Color(0xFF06B6D4)     // Cyan
+
+
+EXAMPLE 3: Make Everything Larger (Bigger Text, Bigger Buttons)
+────────────────────────────────────────────────────────────────
+1. Open theme_config.dart
+2. Find "DISPLAY TEXT SIZES" section and add 2-4 to each size
+   displayLargeFontSize = 36.0    (was 32)
+   displayMediumFontSize = 30.0   (was 26)
+
+3. Find "TITLE TEXT SIZES" section and add 2-3 to each size
+   titleLargeFontSize = 20.0      (was 18)
+
+4. Find "BODY TEXT SIZES" section and add 1-2 to each size
+   bodyLargeFontSize = 16.0       (was 15)
+
+5. Find "SPACING & SIZING" and add to padding
+   paddingLarge = 28.0            (was 24)
+   buttonPaddingHorizontal = 28.0 (was 24)
+
+
+═══════════════════════════════════════════════════════════════════════════
+⚡ INSTANT PREVIEW IN DEVELOPMENT
+═══════════════════════════════════════════════════════════════════════════
+
+After making changes to theme_config.dart:
+
+1. Save the file (Ctrl+S)
+2. Use Flutter hot reload (Ctrl+Shift+;)
+3. Watch the app instantly update with your new theme!
+
+The changes propagate through:
+  theme_config.dart → app_theme.dart → ThemeData → Entire App
+
+
+═══════════════════════════════════════════════════════════════════════════
+🔍 HOW THE SYSTEM WORKS
+═══════════════════════════════════════════════════════════════════════════
+
+Architecture:
+
+┌──────────────────────────────────────────────────────────┐
+│        theme_config.dart (Configuration)                 │
+│  ✓ All colors                                            │
+│  ✓ All font sizes and weights                           │
+│  ✓ All spacing and sizing                               │
+│  ✓ All component properties                             │
+└───────────────┬────────────────────────────────────────┘
+                │
+                │ (references)
+                ↓
+┌──────────────────────────────────────────────────────────┐
+│        app_theme.dart (Application)                      │
+│  ✓ Builds Material ThemeData                            │
+│  ✓ Applies theme_config values                          │
+│  ✓ Creates AppBar, Cards, Buttons, etc.                │
+└───────────────┬────────────────────────────────────────┘
+                │
+                │ (applies)
+                ↓
+┌──────────────────────────────────────────────────────────┐
+│        main.dart (App Bootstrap)                         │
+│  ✓ Uses: ThemeData.get(AppTheme.darkTheme)             │
+└───────────────┬────────────────────────────────────────┘
+                │
+                │ (styles)
+                ↓
+┌──────────────────────────────────────────────────────────┐
+│        Entire App ✨                                     │
+│  ✓ All buttons styled                                   │
+│  ✓ All text formatted                                   │
+│  ✓ All colors applied                                   │
+│  ✓ All spacing consistent                               │
+└──────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+❓ TIPS & TRICKS
+═══════════════════════════════════════════════════════════════════════════
+
+1. Use a Color Picker Browser
+   - Open: https://www.color-hex.com
+   - Find colors you like (e.g., #FF6B6B)
+   - Copy the hex code
+   - Paste into ThemeConfig as: Color(0xFFRRGGBB)
+
+2. Keep Theme Values Semantic
+   - Use names like "primaryColor" not "blueColor"
+   - Makes switching entire theme easier
+   - Add comments for color meanings
+
+3. Test on Real Device
+   - Changes look different on different screens
+   - Use `flutter run` on physical device to verify
+
+4. Create Color Palettes
+   - Use websites like: coolors.co or colorhunt.co
+   - Get entire palettes that work well together
+   - Update all colors at once
+
+5. Group Related Colors
+   - Keep stage colors together
+   - Keep text colors together
+   - Makes finding colors faster
+
+
+═══════════════════════════════════════════════════════════════════════════
+📚 REFERENCE: HEX COLOR CODES
+═══════════════════════════════════════════════════════════════════════════
+
+Blues:
+  0xFF0066FF - Bright Blue
+  0xFF3B82F6 - Sky Blue
+  0xFF06B6D4 - Cyan
+
+Greens:
+  0xFF10B981 - Emerald
+  0xFF22C55E - Lime Green
+  0xFF84CC16 - Green-Yellow
+
+Reds/Oranges:
+  0xFFEF4444 - Red
+  0xFFF97316 - Orange
+  0xFFFFBF69 - Amber
+
+Purples/Pinks:
+  0xFFA855F7 - Purple
+  0xFFEC4899 - Pink
+  0xFF6C63FF - Soft Violet
+
+Grays (for dark theme):
+  0xFF0C0C0F - Darkest (use for background)
+  0xFF141417 - Dark (use for surface)
+  0xFF1C1C21 - Dark Elevated
+  0xFF2A2A32 - Dark Border
+  0xFFF0F0F5 - Light (use for text)
+
+
+═══════════════════════════════════════════════════════════════════════════
+✅ COMMON MODIFICATIONS CHECKLIST
+═══════════════════════════════════════════════════════════════════════════
+
+To change the entire app theme:
+  ☐ Update primaryColor
+  ☐ Update day1StageColor, day4StageColor, day7StageColor
+  ☐ Update backgroundColor & surfaceColor
+  ☐ Update textPrimaryColor & textSecondaryColor
+  ☐ (Optional) Update font sizes if needed
+  ☐ Save and hot reload (Ctrl+Shift+;)
+  ☐ Review changes in app
+
+═══════════════════════════════════════════════════════════════════════════
+"""

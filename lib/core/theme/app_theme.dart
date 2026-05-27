@@ -1,134 +1,140 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'theme_config.dart';
 
 /// Central theme definition for Revision 147.
-/// Dark, minimal, and focused — inspired by professional productivity tools.
+/// Uses ThemeConfig for all styling - change colors, fonts, and spacing there!
+/// See: theme_config.dart for CENTRALIZED UI CONFIGURATION
 class AppTheme {
-  // ── Color Palette ──────────────────────────────────────────────────────
-  static const Color background = Color(0xFF0C0C0F);
-  static const Color surface = Color(0xFF141417);
-  static const Color surfaceElevated = Color(0xFF1C1C21);
-  static const Color border = Color(0xFF2A2A32);
+  // ── Color Aliases (for backward compatibility & convenience) ──────────
+  static const Color background = ThemeConfig.backgroundColor;
+  static const Color surface = ThemeConfig.surfaceColor;
+  static const Color surfaceElevated = ThemeConfig.surfaceElevatedColor;
+  static const Color border = ThemeConfig.borderColor;
 
-  static const Color primary = Color(0xFF6C63FF); // Soft violet accent
-  static const Color primaryMuted = Color(0xFF3D3875);
-  static const Color success = Color(0xFF4ECDC4); // Teal for completed
-  static const Color warning = Color(0xFFFFBF69); // Amber for day 4
-  static const Color danger = Color(0xFFFF6B6B); // Coral for errors
+  static const Color primary = ThemeConfig.primaryColor;
+  static const Color primaryMuted = ThemeConfig.primaryMutedColor;
+  static const Color success = ThemeConfig.successColor;
+  static const Color warning = ThemeConfig.warningColor;
+  static const Color danger = ThemeConfig.errorColor;
 
-  static const Color textPrimary = Color(0xFFF0F0F5);
-  static const Color textSecondary = Color(0xFF8888A0);
-  static const Color textMuted = Color(0xFF55556A);
+  static const Color textPrimary = ThemeConfig.textPrimaryColor;
+  static const Color textSecondary = ThemeConfig.textSecondaryColor;
+  static const Color textMuted = ThemeConfig.textMutedColor;
 
   // Stage colors for the three revision stages
-  static const Color day1Color = Color(0xFF6C63FF); // violet
-  static const Color day4Color = Color(0xFFFFBF69); // amber
-  static const Color day7Color = Color(0xFF4ECDC4); // teal
+  static const Color day1Color = ThemeConfig.day1StageColor;
+  static const Color day4Color = ThemeConfig.day4StageColor;
+  static const Color day7Color = ThemeConfig.day7StageColor;
 
-  // ── Typography ─────────────────────────────────────────────────────────
+
+  // ── Typography (using ThemeConfig) ─────────────────────────────────────
   static TextTheme get _textTheme {
     return TextTheme(
       // Display — used for large headers
       displayLarge: GoogleFonts.dmSerifDisplay(
-        fontSize: 32,
-        fontWeight: FontWeight.w400,
-        color: textPrimary,
+        fontSize: ThemeConfig.displayLargeFontSize,
+        fontWeight: ThemeConfig.displayLargeFontWeight,
+        color: ThemeConfig.textPrimaryColor,
         letterSpacing: -0.5,
       ),
       displayMedium: GoogleFonts.dmSerifDisplay(
-        fontSize: 26,
-        fontWeight: FontWeight.w400,
-        color: textPrimary,
+        fontSize: ThemeConfig.displayMediumFontSize,
+        fontWeight: ThemeConfig.displayMediumFontWeight,
+        color: ThemeConfig.textPrimaryColor,
       ),
       // Title — used for card headers and section titles
       titleLarge: GoogleFonts.dmSans(
-        fontSize: 18,
-        fontWeight: FontWeight.w600,
-        color: textPrimary,
+        fontSize: ThemeConfig.titleLargeFontSize,
+        fontWeight: ThemeConfig.titleLargeFontWeight,
+        color: ThemeConfig.textPrimaryColor,
         letterSpacing: -0.2,
       ),
       titleMedium: GoogleFonts.dmSans(
-        fontSize: 15,
-        fontWeight: FontWeight.w500,
-        color: textPrimary,
+        fontSize: ThemeConfig.titleMediumFontSize,
+        fontWeight: ThemeConfig.titleMediumFontWeight,
+        color: ThemeConfig.textPrimaryColor,
       ),
       titleSmall: GoogleFonts.dmSans(
-        fontSize: 13,
-        fontWeight: FontWeight.w500,
-        color: textSecondary,
+        fontSize: ThemeConfig.titleSmallFontSize,
+        fontWeight: ThemeConfig.titleSmallFontWeight,
+        color: ThemeConfig.textSecondaryColor,
       ),
       // Body — used for content and notes
       bodyLarge: GoogleFonts.dmSans(
-        fontSize: 15,
-        fontWeight: FontWeight.w400,
-        color: textPrimary,
+        fontSize: ThemeConfig.bodyLargeFontSize,
+        fontWeight: ThemeConfig.bodyLargeFontWeight,
+        color: ThemeConfig.textPrimaryColor,
       ),
       bodyMedium: GoogleFonts.dmSans(
-        fontSize: 13,
-        fontWeight: FontWeight.w400,
-        color: textSecondary,
+        fontSize: ThemeConfig.bodyMediumFontSize,
+        fontWeight: ThemeConfig.bodyMediumFontWeight,
+        color: ThemeConfig.textSecondaryColor,
       ),
       bodySmall: GoogleFonts.dmSans(
-        fontSize: 11,
-        fontWeight: FontWeight.w400,
-        color: textMuted,
+        fontSize: ThemeConfig.bodySmallFontSize,
+        fontWeight: ThemeConfig.bodySmallFontWeight,
+        color: ThemeConfig.textMutedColor,
         letterSpacing: 0.3,
       ),
       // Label — used for chips, badges, buttons
       labelLarge: GoogleFonts.dmSans(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        color: textPrimary,
+        fontSize: ThemeConfig.labelLargeFontSize,
+        fontWeight: ThemeConfig.labelLargeFontWeight,
+        color: ThemeConfig.textPrimaryColor,
         letterSpacing: 0.1,
       ),
       labelMedium: GoogleFonts.dmMono(
-        fontSize: 12,
-        fontWeight: FontWeight.w400,
-        color: textSecondary,
+        fontSize: ThemeConfig.labelMediumFontSize,
+        fontWeight: ThemeConfig.labelMediumFontWeight,
+        color: ThemeConfig.textSecondaryColor,
         letterSpacing: 0.5,
       ),
     );
   }
 
-  // ── Main ThemeData ──────────────────────────────────────────────────────
+  // ── Main ThemeData (using ThemeConfig) ──────────────────────────────────
   static ThemeData get darkTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      scaffoldBackgroundColor: background,
+      scaffoldBackgroundColor: ThemeConfig.backgroundColor,
       colorScheme: const ColorScheme.dark(
-        primary: primary,
-        secondary: success,
-        surface: surface,
-        error: danger,
-        onPrimary: textPrimary,
-        onSecondary: background,
-        onSurface: textPrimary,
-        onError: textPrimary,
+        primary: ThemeConfig.primaryColor,
+        secondary: ThemeConfig.secondaryColor,
+        surface: ThemeConfig.surfaceColor,
+        error: ThemeConfig.errorColor,
+        onPrimary: ThemeConfig.textPrimaryColor,
+        onSecondary: ThemeConfig.backgroundColor,
+        onSurface: ThemeConfig.textPrimaryColor,
+        onError: ThemeConfig.textPrimaryColor,
       ),
       textTheme: _textTheme,
 
       // AppBar
       appBarTheme: AppBarTheme(
-        backgroundColor: background,
-        elevation: 0,
+        backgroundColor: ThemeConfig.backgroundColor,
+        elevation: ThemeConfig.appBarElevation,
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: GoogleFonts.dmSerifDisplay(
           fontSize: 22,
-          color: textPrimary,
+          color: ThemeConfig.textPrimaryColor,
           fontWeight: FontWeight.w400,
         ),
-        iconTheme: const IconThemeData(color: textSecondary),
+        iconTheme: const IconThemeData(color: ThemeConfig.textSecondaryColor),
       ),
 
       // Cards
       cardTheme: CardThemeData(
-        color: surface,
-        elevation: 0,
+        color: ThemeConfig.surfaceColor,
+        elevation: ThemeConfig.cardElevation,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: const BorderSide(color: border, width: 1),
+          borderRadius: BorderRadius.circular(ThemeConfig.borderRadiusMedium),
+          side: const BorderSide(
+            color: ThemeConfig.borderColor,
+            width: ThemeConfig.borderWidth,
+          ),
         ),
         margin: EdgeInsets.zero,
       ),
@@ -136,40 +142,52 @@ class AppTheme {
       // Input decoration
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: surfaceElevated,
+        fillColor: ThemeConfig.surfaceElevatedColor,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: border),
+          borderRadius: BorderRadius.circular(ThemeConfig.borderRadiusSmall),
+          borderSide: const BorderSide(color: ThemeConfig.borderColor),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: border),
+          borderRadius: BorderRadius.circular(ThemeConfig.borderRadiusSmall),
+          borderSide: const BorderSide(color: ThemeConfig.borderColor),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: primary, width: 1.5),
+          borderRadius: BorderRadius.circular(ThemeConfig.borderRadiusSmall),
+          borderSide: const BorderSide(
+            color: ThemeConfig.primaryColor,
+            width: ThemeConfig.focusedBorderWidth,
+          ),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: danger),
+          borderRadius: BorderRadius.circular(ThemeConfig.borderRadiusSmall),
+          borderSide: const BorderSide(color: ThemeConfig.errorColor),
         ),
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 14,
+          horizontal: ThemeConfig.inputPaddingHorizontal,
+          vertical: ThemeConfig.inputPaddingVertical,
         ),
-        hintStyle: GoogleFonts.dmSans(color: textMuted, fontSize: 14),
-        labelStyle: GoogleFonts.dmSans(color: textSecondary, fontSize: 14),
+        hintStyle: GoogleFonts.dmSans(
+          color: ThemeConfig.textMutedColor,
+          fontSize: 14,
+        ),
+        labelStyle: GoogleFonts.dmSans(
+          color: ThemeConfig.textSecondaryColor,
+          fontSize: 14,
+        ),
       ),
 
       // Elevated button
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: primary,
-          foregroundColor: textPrimary,
-          elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          backgroundColor: ThemeConfig.primaryColor,
+          foregroundColor: ThemeConfig.textPrimaryColor,
+          elevation: ThemeConfig.buttonElevation,
+          padding: const EdgeInsets.symmetric(
+            horizontal: ThemeConfig.buttonPaddingHorizontal,
+            vertical: ThemeConfig.buttonPaddingVertical,
+          ),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(ThemeConfig.borderRadiusSmall),
           ),
           textStyle: GoogleFonts.dmSans(
             fontSize: 15,
@@ -181,7 +199,7 @@ class AppTheme {
       // Text button
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: primary,
+          foregroundColor: ThemeConfig.primaryColor,
           textStyle: GoogleFonts.dmSans(
             fontSize: 14,
             fontWeight: FontWeight.w500,
@@ -191,16 +209,16 @@ class AppTheme {
 
       // Bottom navigation
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: surface,
-        selectedItemColor: primary,
-        unselectedItemColor: textMuted,
+        backgroundColor: ThemeConfig.surfaceColor,
+        selectedItemColor: ThemeConfig.primaryColor,
+        unselectedItemColor: ThemeConfig.textMutedColor,
         elevation: 0,
         type: BottomNavigationBarType.fixed,
       ),
 
       // Divider
       dividerTheme: const DividerThemeData(
-        color: border,
+        color: ThemeConfig.borderColor,
         thickness: 1,
         space: 0,
       ),
@@ -208,19 +226,26 @@ class AppTheme {
       // Checkbox
       checkboxTheme: CheckboxThemeData(
         fillColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) return primary;
+          if (states.contains(WidgetState.selected)) {
+            return ThemeConfig.primaryColor;
+          }
           return Colors.transparent;
         }),
-        checkColor: WidgetStateProperty.all(textPrimary),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-        side: const BorderSide(color: border, width: 1.5),
+        checkColor: WidgetStateProperty.all(ThemeConfig.textPrimaryColor),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(ThemeConfig.borderRadiusTiny),
+        ),
+        side: const BorderSide(
+          color: ThemeConfig.borderColor,
+          width: ThemeConfig.checkboxBorderWidth,
+        ),
       ),
 
       // FloatingActionButton
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: primary,
-        foregroundColor: textPrimary,
-        elevation: 4,
+        backgroundColor: ThemeConfig.primaryColor,
+        foregroundColor: ThemeConfig.textPrimaryColor,
+        elevation: ThemeConfig.fabElevation,
       ),
     );
   }

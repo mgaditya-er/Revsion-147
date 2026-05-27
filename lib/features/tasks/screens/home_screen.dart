@@ -83,7 +83,7 @@ class HomeScreen extends ConsumerWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.pushReplacementNamed(context,'/add-task'),
+        onPressed: () => Navigator.pushNamed(context, '/add-task'),
         icon: const Icon(Icons.add_rounded),
         label: const Text('Add Topic'),
       ).animate().fadeIn(delay: 400.ms).slideY(begin: 0.3, end: 0),
