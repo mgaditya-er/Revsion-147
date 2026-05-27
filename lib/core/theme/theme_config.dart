@@ -211,4 +211,29 @@ class ThemeConfig {
         horizontal: buttonPaddingHorizontal,
         vertical: buttonPaddingVertical,
       );
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // 🎨 DARK THEME COLORS
+  // ═══════════════════════════════════════════════════════════════════════
+
+  static const Color backgroundDarkColor = Color(0xFF0C0C0F);
+  static const Color surfaceDarkColor = Color(0xFF141417);
+  static const Color surfaceElevatedDarkColor = Color(0xFF1C1C21);
+  static const Color borderDarkColor = Color(0xFF2A2A32);
+
+  static const Color primaryDarkColor = Color(0xFF6C63FF); // Soft violet
+  static const Color primaryMutedDarkColor = Color(0xFF3D3875);
+  static const Color secondaryDarkColor = Color(0xFF4ECDC4);
+
+  static const Color successDarkColor = Color(0xFF4ECDC4);
+  static const Color warningDarkColor = Color(0xFFFFBF69);
+  static const Color errorDarkColor = Color(0xFFFF6B6B);
+
+  static const Color day1StageDarkColor = Color(0xFF6C63FF);
+  static const Color day4StageDarkColor = Color(0xFFFFBF69);
+  static const Color day7StageDarkColor = Color(0xFF4ECDC4);
+
+  static const Color textPrimaryDarkColor = Color(0xFFF0F0F5);
+  static const Color textSecondaryDarkColor = Color(0xFF8888A0);
+  static const Color textMutedDarkColor = Color(0xFF55556A);
 }

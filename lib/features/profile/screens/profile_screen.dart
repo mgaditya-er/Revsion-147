@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/theme_provider.dart';
 import '../../tasks/providers/task_provider.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -24,10 +25,17 @@ class ProfileScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(24),
           children: [
             // Header
-            Text(
-              'Profile',
-              style: theme.textTheme.displayLarge,
-            ).animate().fadeIn(duration: 300.ms),
+            Row(
+  children: [
+    Text(
+      'Profile',
+      style: theme.textTheme.displayLarge,
+    ),
+    const Spacer(),
+
+    _ThemeToggle(),
+  ],
+).animate().fadeIn(duration: 300.ms),
 
             const SizedBox(height: 28),
 
@@ -138,7 +146,7 @@ class ProfileScreen extends ConsumerWidget {
                 label: const Text('Sign Out'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppTheme.danger,
-                  side: const BorderSide(color: AppTheme.danger),
+                  side: BorderSide(color: AppTheme.danger),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -286,12 +294,44 @@ class _ProfileMenuItem extends StatelessWidget {
             const SizedBox(width: 14),
             Text(label, style: theme.textTheme.bodyLarge),
             const Spacer(),
-            const Icon(
+            Icon(
               Icons.chevron_right_rounded,
               size: 18,
               color: AppTheme.textMuted,
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  
+}
+class _ThemeToggle extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final mode = ref.watch(themeNotifierProvider);
+    final isDark = mode == ThemeMode.dark;
+
+    return GestureDetector(
+      onTap: () => ref.read(themeNotifierProvider.notifier).toggle(),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(
+          color: AppTheme.surface,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppTheme.border),
+        ),
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          transitionBuilder: (child, anim) => RotationTransition(turns: anim, child: child),
+          child: Icon(
+            isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+            key: ValueKey(mode),
+            size: 18,
+            color: isDark ? AppTheme.warning : AppTheme.primary,
+          ),
         ),
       ),
     );

@@ -29,7 +29,7 @@ class TaskCard extends ConsumerWidget {
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 20),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppTheme.danger,
           borderRadius: BorderRadius.all(Radius.circular(0)),
         ),

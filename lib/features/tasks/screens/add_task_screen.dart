@@ -104,7 +104,7 @@ class _AddTaskScreenState extends ConsumerState<AddTaskScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.info_outline_rounded,
                     color: AppTheme.primary,
                     size: 18,
@@ -187,7 +187,7 @@ class _AddTaskScreenState extends ConsumerState<AddTaskScreen> {
               child: ElevatedButton(
                 onPressed: isLoading ? null : _submit,
                 child: isLoading
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(

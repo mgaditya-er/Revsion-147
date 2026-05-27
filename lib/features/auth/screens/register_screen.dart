@@ -87,7 +87,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       color: AppTheme.primaryMuted,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.replay_rounded,
                       color: AppTheme.primary,
                       size: 26,
@@ -161,7 +161,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     child: ElevatedButton(
                       onPressed: _isLoading ? null : _register,
                       child: _isLoading
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 20,
                               height: 20,
                               child: CircularProgressIndicator(

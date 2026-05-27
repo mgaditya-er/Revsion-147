@@ -54,7 +54,7 @@ class HomeScreen extends ConsumerWidget {
             // ── Tasks content ─────────────────────────────────────────────
             SliverToBoxAdapter(
               child: todayAsync.when(
-                loading: () => const Padding(
+                loading: () => Padding(
                   padding: EdgeInsets.only(top: 80),
                   child: Center(
                     child: CircularProgressIndicator(

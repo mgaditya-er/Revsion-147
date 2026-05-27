@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_provider.dart';
 import 'firebase_options.dart';
 import 'main_shell.dart';
 import 'features/auth/screens/login_screen.dart';
@@ -26,7 +27,7 @@ void main() async {
 
   // Style the system UI
   SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
+    SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
       systemNavigationBarColor: AppTheme.surface,
@@ -50,7 +51,9 @@ class Revision147App extends ConsumerWidget {
     return MaterialApp(
       title: 'Revision 147',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ref.watch(themeNotifierProvider),
       // Simple navigator-based routing that reacts to auth state
       home: authState.when(
         data: (user) => user != null ? const MainShell(child: SizedBox.shrink()) : const LoginScreen(),
@@ -86,7 +89,7 @@ class _SplashScreen extends StatelessWidget {
                 color: AppTheme.primaryMuted,
                 borderRadius: BorderRadius.circular(18),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.replay_rounded,
                 color: AppTheme.primary,
                 size: 34,

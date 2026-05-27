@@ -48,7 +48,7 @@ class CalendarScreen extends ConsumerWidget {
 
             SliverToBoxAdapter(
               child: allTasksAsync.when(
-                loading: () => const Padding(
+                loading: () => Padding(
                   padding: EdgeInsets.only(top: 80),
                   child: Center(
                     child: CircularProgressIndicator(
